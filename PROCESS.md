@@ -13,5 +13,12 @@
 
 프롬프트: (1 << IRQ_TIMER) | (1 << IRQ_KEY) 라는 부분에서 오류가 발생해, 여기서 오류가 발생하는 이유와 이 부분을 정상적으로 실행시키기 위해 코드를 어떻게 수정해야 할 지 알려줘
 답변: 수정할 곳은 asm_example1.s의 44행이 아니라, assembler.py에서 피연산자를 숫자로 바꾸는 value() 함수입니다. 기존 함수는 42, 0x20, IRQ_TIMER처럼 숫자나 심볼 하나는 읽지만, (1 << IRQ_TIMER) | (1 << IRQ_KEY) 전체를 숫자 하나로 읽으려다 invalid number를 냅니다.
+...assembler.py 상단에 import ast를 추가하고, 기존 value()를 아래 코드로 교체하세요. 기존 NAME, number(), AssemblyError는 그대로 둡니다. 이 코드는 이번 오류에 필요한 <<와 |만 추가하는 최소 수정안입니다.
+
+결과: value() 수정안 채택 후 실행: 45: unsupported instruction/directive: csrs 오류 메세지 출력
+csrs 가상 코드 추가
+
+프롬프트: 원래 코드에 csrs명령어를 구현하려면 어떻게 해야 할까?
 
 
+메뉴얼에 csrs명령어 미포함 확인, 
