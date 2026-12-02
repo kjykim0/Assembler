@@ -22,3 +22,11 @@ csrs 가상 코드 추가
 
 
 메뉴얼에 csrs명령어 미포함 확인, 
+
+AI코드 채택 후, PSEUDO목록에 csrs추가, extend
+
+문제: At pc=fffffffc: Function clobbered register(s): sp 어셈블은 됐고 cpulator에서 실행시키니까 At pc=fffffffc: Function clobbered register(s): sp 이런 오류가 떠
+답변: 가장 먼저 확인할 것은 sp 자체보다 jal이 복귀 주소를 ra에 저장했는지입니다. 지금까지 사용한 assembler_v2.py가 여전히 jal UPDATE_DISPLAY를 jal a0, UPDATE_DISPLAY로 변환한다면, 스톱워치가 첫 서브루틴에서 잘못된 주소로 복귀할 수 있습니다.
+Function clobbered register(s): sp는 CPUlator가 함수 호출과 복귀 사이에 sp가 보존되지 않았다고 판단했다는 뜻입니다. 하지만 pc=fffffffc는 이 스톱워치의 정상 실행 주소가 아닙니다. 이 로그만으로 스택 코드가 잘못됐다고 단정하기보다, 먼저 호출과 복귀가 올바른 주소로 이어지는지 확인하세요.
+
+해결: jal명령의 복귀 주소가 a0레지스터로 되어있던 것을 발견하고 ra레지스터로 수정
