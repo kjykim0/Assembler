@@ -17,8 +17,8 @@ Windows PowerShell, Python 3.10 이상
 ## 실행 방법
 예시) py -3 assembler.py examples/asm_example1.s
 
-해당 명령을 입력하여 asm_example1.lst와 asm_example1.bin파일 생성
+1. 해당 명령을 입력하여 asm_example1.lst와 asm_example1.bin파일 생성
 
-CPUlator의 File -> Load / Save Memory에서 Format을 Raw, Start adress를 00010000, Load from file에서 asm_example1.bin파일 선택
+2. CPUlator의 File -> Load / Save Memory에서 Format을 Raw, Start adress를 00010000, Load from file에서 asm_example1.bin파일 선택
 
-pc값을 00010000으로 설정 후 continue누르기
+3. pc값을 00010000으로 설정 후 continue누르기
