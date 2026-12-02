@@ -8,14 +8,14 @@
 
 
 프롬프트: 그러면 python을 이용하여 pdf파일의 내용을 구현하는 코드를 만들어줘
-
+<br>
 
 # 2. 검증 과정
 
 ### 2-1. 초기 코드 생성 시 AI가 같이 만들어준 pdf의 예제(스위치-LED, 카운터 증가) 표시 동작 확인
 
 bin파일 생성 완료 후, CPUlator를 이용하여 정상 동작 확인
-
+<br>
    
 ### 2-2. 어셈블러 동작 확인 코드 1(스톱워치 코드) 실행
 
@@ -28,7 +28,7 @@ bin파일 생성 완료 후, CPUlator를 이용하여 정상 동작 확인
 ...assembler.py 상단에 import ast를 추가하고, 기존 value()를 아래 코드로 교체하세요. 기존 NAME, number(), AssemblyError는 그대로 둡니다. 이 코드는 이번 오류에 필요한 <<와 |만 추가하는 최소 수정안입니다.
 
 해결: value() 수정안 채택 후 실행, 오류 메세지 미발생 확인
-
+<br>
 
 문제: 45: unsupported instruction/directive: csrs 오류 메세지 출력
 
