@@ -12,10 +12,10 @@
 
 # 2. 검증 과정
 
-# 2-1. 초기 코드 생성 시 AI가 같이 만들어준 pdf의 예제(스위치-LED, 카운터 증가) 표시 동작 CPUlator를 이용하여 검증 - bin파일 생성 완료 후, 정상 동작 확인
+### 2-1. 초기 코드 생성 시 AI가 같이 만들어준 pdf의 예제(스위치-LED, 카운터 증가) 표시 동작 CPUlator를 이용하여 검증 - bin파일 생성 완료 후, 정상 동작 확인
 
    
-# 2-2. 어셈블러 동작 확인 코드 1(스톱워치 코드) 실행
+### 2-2. 어셈블러 동작 확인 코드 1(스톱워치 코드) 실행
 
 문제: 어셈블 과정에서 py -3 assembler.py examples/asm_example1.s examples\asm_example1.s:44: invalid number: (1 << IRQ_TIMER) | (1 << IRQ_KEY) 오류 메세지 출력
 프롬프트: (1 << IRQ_TIMER) | (1 << IRQ_KEY) 라는 부분에서 오류가 발생해, 여기서 오류가 발생하는 이유와 이 부분을 정상적으로 실행시키기 위해 코드를 어떻게 수정해야 할 지 알려줘
@@ -31,7 +31,7 @@ csrs 가상 코드 추가
 
 성공적으로 assemble후, CPUlator에서 example2 기능 정상 동작 확인
 
-# 2-3 example2 정상 동작 확인
+### 2-3 example2 정상 동작 확인
 문제: At pc=fffffffc: Function clobbered register(s): sp 어셈블은 됐고 cpulator에서 실행시키니까 At pc=fffffffc: Function clobbered register(s): sp 이런 오류가 떠
 답변: 가장 먼저 확인할 것은 sp 자체보다 jal이 복귀 주소를 ra에 저장했는지입니다. 지금까지 사용한 assembler_v2.py가 여전히 jal UPDATE_DISPLAY를 jal a0, UPDATE_DISPLAY로 변환한다면, 스톱워치가 첫 서브루틴에서 잘못된 주소로 복귀할 수 있습니다.
 Function clobbered register(s): sp는 CPUlator가 함수 호출과 복귀 사이에 sp가 보존되지 않았다고 판단했다는 뜻입니다. 하지만 pc=fffffffc는 이 스톱워치의 정상 실행 주소가 아닙니다. 이 로그만으로 스택 코드가 잘못됐다고 단정하기보다, 먼저 호출과 복귀가 올바른 주소로 이어지는지 확인하세요.
@@ -39,7 +39,7 @@ Function clobbered register(s): sp는 CPUlator가 함수 호출과 복귀 사이
 
 성공적으로 assemble후, CPUlator에서 example2 기능 정상 동작 확인
 
-# 2-4. example3 정상 동작 확인
+### 2-4. example3 정상 동작 확인
 문제: 102: unsupported instruction/directive: bgtz 오류 메세지 출력
 해결: 2-2에 csrs명령어 구현 방식을 참고하여 bgtz가상 명령어 추가
 
@@ -49,7 +49,7 @@ Function clobbered register(s): sp는 CPUlator가 함수 호출과 복귀 사이
 
 성공적으로 assemble후, CPUlator에서 example3 기능 정상 동작 확인
 
-# 2-5. example4 동작 테스트
+### 2-5. example4 동작 테스트
 문제: 226: unsupported instruction/directive: bltz 오류 메세지 출력
 해결: 
 
@@ -73,7 +73,7 @@ Function clobbered register(s): sp는 CPUlator가 함수 호출과 복귀 사이
 
 성공적으로 assemble후, CPUlator에서 example4 기능 정상 동작 확인
 
-# 2.6 전체 코드 재검증
+### 2.6 전체 코드 재검증
 프롬프트: 수정한 전체 코드에 문제점 있을까?
 답변: 1. 우선 수정: 분기·jal 대상의 4바이트 정렬 검사
 현재 encode() 안의 offset()은 오프셋이 홀수인지만 검사합니다. 그래서 jal x0, 2처럼 2바이트 단위로는 인코딩할 수 있지만, 이 과제의 압축 명령 없는 RV32IM에서는 실행할 수 없는 주소도 허용합니다. 어셈블은 성공하지만 실제로 그 주소로 점프하면 명령어 주소 정렬 예외가 날 수 있습니다.
