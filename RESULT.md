@@ -19,6 +19,8 @@
   * asm_example1.bin과 asm_example2.lst파일이 정상적으로 생성됨을 확인하였습니다.
   * CPUlator에서 인터럽트에 의해 KEY0을 눌렀다가 뗄 때 HEX5_0값이 증가/정지하고 LED0가 점등함을 확인하였습니다.
   * KEY1을 뗄 때 HEX5_0값이 0으로 초기화되고 스톱워치가 정지하는 것을 확인하였습니다.
+  ![example1](./asm_example_png/example1_img.png)
+
 <br><br>
 ### 예제 2: `test2.asm`
 * **검증 및 실행 확인**:
