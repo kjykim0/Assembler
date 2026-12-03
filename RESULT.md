@@ -47,3 +47,4 @@
   * TIMER 0을 입력하니 LED9의 상태가 고정되는 것을 확인했습니다.
 <br><br>
  ## 실행 결과 동영상
+ 예제 2, 4번 실행 영상 링크: https://youtu.be/itr412kVdeo?si=Vzq5QKc_xsS0uUNY
