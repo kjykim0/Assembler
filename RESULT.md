@@ -19,7 +19,8 @@
   * asm_example1.bin과 asm_example2.lst파일이 정상적으로 생성됨을 확인하였습니다.
   * CPUlator에서 인터럽트에 의해 KEY0을 눌렀다가 뗄 때 HEX5_0값이 증가/정지하고 LED0가 점등함을 확인하였습니다.
   * KEY1을 뗄 때 HEX5_0값이 0으로 초기화되고 스톱워치가 정지하는 것을 확인하였습니다.
-  <br>
+    <br>
+  
   ![example1](./asm_example_img/example1_img.png)
 
 <br><br>
@@ -30,6 +31,7 @@
   * LED가 점등되고 KEY0를 떼면 LED가 점등되고 반응할 때까지의 시간이 출력됨을 확인했습니다.
   * LED가 점등되기 전에 KEY0를 떼면 FAIL이 뜨는 것을 확인했습니다.
     <br>
+    
   ![example2](./asm_example_img/example2_img.png)
 <br><br>
 ### 예제 3: `test3.asm`
@@ -40,6 +42,7 @@
   * KEY1을 뗄 때 BOUNCE값이 0으로 초기화되는 것을 확인하였습니다.
   * KEY0을 뗄 때 공의 색이 바뀌는 것을 확인하였습니다.
     <br>
+    
   ![example3](./asm_example_img/example3_img.png)
 <br><br>
 ### 예제 4: `test4.asm`
@@ -53,6 +56,7 @@
   * TIMER 50을 입력하니 LED9가 빠른 속도로 점등함을 확인했습니다.
   * TIMER 0을 입력하니 LED9의 상태가 고정되는 것을 확인했습니다.
     <br>
+    
   ![example4](./asm_example_img/example4_img.png)
 <br><br>
  ## 실행 결과 동영상
